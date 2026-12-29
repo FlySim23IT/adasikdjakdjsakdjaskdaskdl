@@ -1,0 +1,57 @@
+/* 07-meteo-radar-extra.css — Radar, Meteo celeste, calendario eventi (caricato da index.html in ordine numerico: l'ordine conta per la cascata) */
+/* Radar: scheda più compatta + scrollbar sottili */
+.rinfo{width:min(310px,calc(100% - 24px));max-height:52%;left:12px;bottom:12px;padding:10px 12px;border-radius:16px;font-size:12px;line-height:1.35}
+.rinfo .rp-cs{font-size:18px}.rinfo .rp-tag{font-size:10px;padding:1px 7px}
+.rinfo .rp-sub{font-size:11px;margin:1px 0 6px}
+.rinfo .rp-route b{font-size:16px}.rinfo .rp-route small{font-size:10px;max-width:115px}
+.rinfo .rp-bl{font-size:10px;margin:3px 0 6px}
+.rinfo .rp-g{gap:4px;margin-top:4px}
+.rinfo .rp-c{padding:4px 7px;border-radius:8px}.rinfo .rp-c i{font-size:9px;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rinfo .rp-c b{font-size:12px}
+.rinfo .rp-t{font-size:10.5px;margin-top:6px}
+.rinfo .rp-x{width:24px;height:24px;font-size:16px;right:8px;top:7px}
+.rinfo .rp-ctl{margin-top:6px}.rinfo .rp-chip{font-size:10px;min-width:32px}
+.rinfo,.rp-t,#screen .scroll,#screen [style*="overflow"]{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.28) transparent}
+.rinfo::-webkit-scrollbar,.efb-body *::-webkit-scrollbar{width:6px;height:6px}
+.rinfo::-webkit-scrollbar-track,.efb-body *::-webkit-scrollbar-track{background:transparent;margin:10px 0}
+.rinfo::-webkit-scrollbar-thumb,.efb-body *::-webkit-scrollbar-thumb{background:rgba(255,255,255,.28);border-radius:6px;border:1px solid transparent;background-clip:padding-box}
+.rinfo::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.5);background-clip:padding-box}
+.rinfo{overscroll-behavior:contain;scroll-behavior:smooth}
+#screen *{scrollbar-width:thin;scrollbar-color:rgba(128,128,128,.4) transparent}
+#screen *::-webkit-scrollbar{width:6px;height:6px}
+#screen *::-webkit-scrollbar-track{background:transparent}
+#screen *::-webkit-scrollbar-thumb{background:rgba(128,128,128,.4);border-radius:6px}
+
+/* ===== Meteo celeste (cielo per orario) ===== */
+.app.wxs{color:#fff;overflow:auto;transition:background 1.2s}
+.wxs-in{max-width:1120px;margin:0 auto;padding:22px 40px 40px;display:flex;flex-direction:column;align-items:center}
+.wxs-tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.wxs-tabs button{border:0;border-radius:20px;padding:8px 18px;font-size:15px;font-weight:600;color:#fff;background:rgba(255,255,255,.2);cursor:pointer}
+.wxs-tabs button.on{background:#f2f2f7;color:#1e57a8}.wxs-tabs .alt{background:rgba(0,0,0,.18)}
+.wxs-city{margin:18px 0 0;font-size:34px;font-weight:600}.wxs-big{font-size:120px;font-weight:200;line-height:1.05}
+.wxs-cond{font-size:22px;font-weight:600}.wxs-hl{font-size:16px;opacity:.9;margin-bottom:22px}
+.wxs-card{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.28);border-radius:22px;padding:14px 20px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);width:100%;box-sizing:border-box}
+.wxs-card h4{margin:0 0 10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.wxs-hrs{display:flex;justify-content:space-between;gap:6px;overflow-x:auto;padding-bottom:4px}.wxs-hrs div{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:44px}.wxs-hrs span{font-size:13px;opacity:.85}.wxs-hrs b{font-size:15px}
+.wxs-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;width:100%;margin-top:14px}
+.wxs-day{display:grid;grid-template-columns:52px 30px 38px 1fr 38px;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:15px}.wxs-day:last-child{border:0}
+.wxs-day em{font-style:normal;opacity:.7;text-align:right}.wxs-day b{text-align:right}
+.wxs-day .bar{position:relative;height:5px;border-radius:3px;background:rgba(0,0,0,.2)}.wxs-day .bar u{position:absolute;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#8fe08b,#ffd60a)}
+.wxs-side{display:flex;flex-direction:column;gap:14px}.wxs-side code{font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.6;word-break:break-word}
+.wxs-fr{color:#10131a;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;letter-spacing:0}
+.wxs-tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wxs-tiles .wxs-card b{font-size:28px;font-weight:600;display:block}.wxs-tiles small{opacity:.8;font-size:12px}
+.wxs-set{margin-top:14px}.wxs-seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.wxs-seg button{border:0;border-radius:14px;padding:7px 14px;font-size:14px;font-weight:600;background:rgba(255,255,255,.18);color:#fff;cursor:pointer}.wxs-seg button.on{background:#f2f2f7;color:#1e57a8}.wxs-set small{opacity:.8;font-size:12px}
+.wxs-back{position:sticky;top:10px;left:10px;z-index:5;margin:10px 0 0 14px;border:0;border-radius:16px;padding:7px 14px;background:rgba(255,255,255,.18);color:#fff;font-size:14px;font-weight:600;cursor:pointer;align-self:flex-start}
+.w-weather{transition:background 1.2s}
+@media(max-width:820px){.wxs-grid{grid-template-columns:1fr}.wxs-big{font-size:90px}}
+
+.w-weather .wic{position:absolute;right:16px;top:14px;opacity:.95}
+
+/* calendario: eventi propri */
+.day{position:relative;cursor:pointer}.day.sel:not(.today){background:rgba(10,132,255,.1)}
+.day .dot{position:absolute;left:10px;bottom:6px;font-style:normal;font-size:9px;letter-spacing:2px;color:#0a84ff}
+.cside{display:flex;flex-direction:column;overflow:auto}#cEv{flex:1}.cside .note{color:var(--text2);font-size:14px}
+.ev{position:relative}.ev>div{flex:1}.ev i.r{background:#ff453a}.evx{border:0;background:none;color:var(--text2);font-size:20px;cursor:pointer}
+.cform{display:flex;flex-direction:column;gap:8px;margin-top:12px;padding-top:12px;border-top:.5px solid var(--sep)}
+.cform input{height:36px;border-radius:10px;border:0;background:var(--bg3);color:var(--text);padding:0 10px;font-size:15px;min-width:0}.cform>div:first-of-type{display:flex;gap:8px}.cform>div input{flex:1}
+.cdots{display:flex;gap:10px}.cdots button{width:24px;height:24px;border-radius:50%;border:2px solid transparent;background:none;padding:2px}.cdots button.on{border-color:var(--text2)}.cdots i{display:block;width:100%;height:100%;border-radius:50%;background:#0a84ff}.cdots i.g{background:#30d158}.cdots i.o{background:#ff9f0a}.cdots i.r{background:#ff453a}
+.w-cal .wev i.r{background:#ff453a}.w-cal .wev.dim{opacity:.6}

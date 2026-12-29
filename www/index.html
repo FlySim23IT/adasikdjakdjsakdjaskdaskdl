@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="iPad Sim">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script>/* iPad vero: schermo a tutta pagina, senza la cornice del dispositivo */
+  if ((navigator.maxTouchPoints > 1 && /iPad|Macintosh/.test(navigator.userAgent)) || navigator.standalone || /[?&]app=1/.test(location.search)) document.documentElement.classList.add('real');</script>
+  <meta name="theme-color" content="#0a0b0f">
+  <title>iPad Air (M4) · Simulatore</title>
+  <link rel="stylesheet" href="css/00-base.css">
+  <link rel="stylesheet" href="css/01-app-generiche.css">
+  <link rel="stylesheet" href="css/02-sistema.css">
+  <link rel="stylesheet" href="css/03-apps-base.css">
+  <link rel="stylesheet" href="css/04-vatsim-strumenti.css">
+  <link rel="stylesheet" href="css/05-youtube-twitch-home.css">
+  <link rel="stylesheet" href="css/06-musica-giochi.css">
+  <link rel="stylesheet" href="css/07-meteo-radar-extra.css">
+  <link rel="stylesheet" href="css/08-app-msfs.css">
+  <link rel="stylesheet" href="css/09-moduli-scambio-checklist.css">
+  <link rel="stylesheet" href="css/10-ipad-vero.css">
+</head>
+<body>
+
+<!-- Il dispositivo: cornice in alluminio + vetro nero + schermo 1180x820 pt (iPad Air 11") -->
+<div id="stage">
+  <div id="device" data-color="spacegray">
+    <div id="camera"></div>
+    <button id="powerBtn" title="Tasto laterale: blocca / sblocca"></button>
+    <div id="volBtns"></div>
+
+    <div id="screen" data-theme="dark">
+      <div id="wallpaper" class="wp wp0"></div>
+
+      <!-- Barra di stato -->
+      <div id="statusbar">
+        <div class="l"><span id="sbTime">9:41</span><span class="date" id="sbDate"></span></div>
+        <div class="r" id="sbRight">
+          <span id="sbAir" hidden></span>
+          <span id="sbWifi"></span>
+          <span id="sbBatt"></span>
+        </div>
+      </div>
+
+      <!-- Home screen -->
+      <div id="home"></div>
+      <div id="dock"></div>
+
+      <!-- App aperta -->
+      <div id="appLayer"></div>
+
+      <!-- Centro di Controllo -->
+      <div id="ccBack" hidden></div>
+      <div id="cc"></div>
+
+      <!-- Centro Notifiche -->
+      <div id="nc"></div>
+
+      <!-- Spotlight -->
+      <div id="spot" role="dialog" aria-label="Cerca">
+        <div class="sbox">
+          <label class="sfield"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input type="text" placeholder="Cerca" autocomplete="off" aria-label="Cerca app"></label>
+          <div class="slist" id="spotList"></div>
+        </div>
+      </div>
+
+      <!-- HUD volume -->
+      <div id="hud"><i></i></div>
+
+      <!-- Notifica / toast -->
+      <div id="toast"></div>
+
+      <!-- Indicatore home -->
+      <div id="indicator"><i></i></div>
+
+      <!-- Luminosità -->
+      <div id="dim"></div>
+
+      <!-- Schermata di blocco -->
+      <div id="lock">
+        <div class="lbg wp wp0"></div>
+        <div class="lcontent">
+          <div class="ldate" id="lDate"></div>
+          <div class="ltime" id="lTime"></div>
+        </div>
+        <div class="lnotif"><b>Simulatore</b><span>Benvenuto a bordo. Scorri verso l'alto per iniziare.</span></div>
+        <div class="lhint"><span>Scorri verso l'alto per sbloccare</span></div>
+        <div class="lbar"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/00-core.js"></script>
+<script src="js/01-shell.js"></script>
+<script src="js/02-app-impostazioni.js"></script>
+<script src="js/03-app-simulatore.js"></script>
+<script src="js/04-app-efb.js"></script>
+<script src="js/05-apps-utility.js"></script>
+<script src="js/06-sistema-ui.js"></script>
+<script src="js/07-app-messaggi-musica.js"></script>
+<script src="js/08-apps-base.js"></script>
+<script src="js/09-app-youtube.js"></script>
+<script src="js/10-app-twitch-tiktok.js"></script>
+<script src="js/11-app-vatsim.js"></script>
+<script src="js/12-strumenti-comuni.js"></script>
+<script src="js/13-app-radar.js"></script>
+<script src="js/14-apps-volo.js"></script>
+<script src="js/15-apps-studio.js"></script>
+<script src="js/16-apps-personali.js"></script>
+<script src="js/17-apps-volo-2.js"></script>
+<script src="js/18-home-modifica.js"></script>
+<script src="js/19-giochi-scacchi.js"></script>
+<script src="js/20-app-giochi.js"></script>
+<script src="js/21-app-blast-radio.js"></script>
+<script src="js/22-app-meteo.js"></script>
+<script src="js/23-app-msfs.js"></script>
+<script src="js/24-app-scambio.js"></script>
+<script src="js/25-moduli-motore.js"></script>
+<script src="js/26-app-moduli.js"></script>
+<script src="js/28-moduli-modelli.js"></script>
+<script src="js/27-app-checklist.js"></script>
+<script src="js/99-registro-avvio.js"></script>
+</body>
+</html>

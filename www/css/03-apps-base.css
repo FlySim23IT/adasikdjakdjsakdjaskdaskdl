@@ -1,0 +1,93 @@
+/* 03-apps-base.css — Messaggi, Musica, Foto, Safari, Mail, Mappe, Fotocamera, App Store (caricato da index.html in ordine numerico: l'ordine conta per la cascata) */
+/* ------------------------------ Messaggi -------------------------------- */
+.av.sm{width:42px;height:42px;font-size:18px;flex:none}
+.crow{width:100%;border:0;background:transparent;text-align:left;color:var(--text)}
+.crow.sel{background:#0a84ff}.crow.sel .rt b,.crow.sel .rt span{color:#fff}
+.chat{flex:1;overflow:auto;padding:18px 40px;display:flex;flex-direction:column;gap:8px}
+.bub{max-width:62%;padding:10px 16px;border-radius:22px;font-size:17px;line-height:1.35;animation:pop .22s cubic-bezier(.3,.9,.3,1)}
+.bub.me{align-self:flex-end;background:#0a84ff;color:#fff;border-bottom-right-radius:6px}
+.bub.them{align-self:flex-start;background:var(--bg3);color:var(--text);border-bottom-left-radius:6px}
+.bub.typing{display:flex;gap:5px;padding:14px 18px}
+.bub.typing i{width:8px;height:8px;border-radius:50%;background:var(--text2);animation:blink 1s infinite}
+.bub.typing i:nth-child(2){animation-delay:.18s}.bub.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,60%,100%{opacity:.3}30%{opacity:1}}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+.composer{display:flex;gap:10px;padding:10px 24px 26px;align-items:center}
+.composer input{flex:1;height:44px;border-radius:22px;border:1px solid var(--sep);background:var(--bg2);color:var(--text);padding:0 18px;font-size:17px}
+.composer button{width:44px;height:44px;border-radius:50%;border:0;background:#0a84ff;color:#fff;display:grid;place-items:center}
+.composer button svg{width:22px;height:22px}
+
+/* --------------------------------- Musica -------------------------------- */
+.app.music{background:#0b0b0e}
+.mplayer{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px 60px 40px}
+.art{width:340px;height:340px;border-radius:26px;box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .5s cubic-bezier(.2,.9,.25,1)}
+.art.playing{transform:scale(1.04)}.art:not(.playing){transform:scale(.9)}
+.mmeta{text-align:center;margin-top:18px}.mmeta b{display:block;font-size:28px;font-weight:700}.mmeta span{font-size:18px;color:#8e8e93}
+.mprog{width:420px;height:8px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden;cursor:pointer;margin-top:10px}
+.mprog i{display:block;height:100%;width:0;background:#fff;border-radius:4px}
+.mtimes{width:420px;display:flex;justify-content:space-between;font-size:13px;color:#8e8e93;font-variant-numeric:tabular-nums}
+.mctl{display:flex;align-items:center;gap:34px;margin-top:6px}
+.mctl button{border:0;background:transparent;color:#fff;width:54px;height:54px;transition:transform .12s}.mctl button:active{transform:scale(.9)}
+.mctl button svg{width:100%;height:100%}.mctl .big{width:72px;height:72px}
+.mvol{width:300px}
+.mqueue{width:380px;flex:none;padding:56px 22px 22px;border-left:1px solid rgba(255,255,255,.08);background:#101014;overflow:auto}
+.mqueue h3{font-size:22px;margin-bottom:12px}
+.qrow{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;padding:10px;border-radius:14px;text-align:left}
+.qrow:hover{background:rgba(255,255,255,.07)}.qrow.on{background:rgba(255,255,255,.12)}
+.qrow u{width:46px;height:46px;border-radius:10px;flex:none}.qrow div{flex:1;min-width:0}
+.qrow b{display:block;font-size:16px;font-weight:600}.qrow span{font-size:13px;color:#8e8e93}.qrow em{font-style:normal;font-size:13px;color:#8e8e93}
+
+/* ---------------------------------- Foto --------------------------------- */
+.app.photos{display:flex;flex-direction:column;position:absolute}
+.pgrid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:0 4px 4px;align-content:start}
+.pt{border:0;padding:0;aspect-ratio:1;overflow:hidden;background:var(--bg3);transition:filter .15s}
+.pt:hover{filter:brightness(1.12)}.pt svg{display:block;width:100%;height:100%}
+.plight{position:absolute;inset:0;z-index:5;background:rgba(0,0,0,.92);display:grid;place-items:center;cursor:zoom-out;animation:pop .22s}
+.plight[hidden]{display:none}.plight svg{width:min(900px,92%);height:auto;max-height:90%;border-radius:18px}
+
+/* --------------------------------- Safari -------------------------------- */
+.stool{display:flex;align-items:center;gap:12px;padding:10px 24px 12px}
+.stool>button{border:0;background:transparent;font-size:34px;line-height:1;width:34px;color:#0a84ff}.stool>button:disabled{color:var(--text2);opacity:.5}
+.surl{flex:1;display:flex;align-items:center;gap:10px;height:42px;padding:0 16px;border-radius:14px;background:var(--bg3);color:var(--text2)}
+.surl svg{width:17px;height:17px;flex:none}.surl input{flex:1;border:0;outline:0;background:transparent;color:var(--text);font-size:17px;text-align:center}
+.sbody{padding:14px 70px;overflow:auto}.sbody h2{font-size:22px;font-weight:700;margin:14px 0 14px}
+.sfav{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.ft{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text);font-size:14px;transition:transform .15s}.ft:active{transform:scale(.94)}
+.ft i{width:84px;height:84px;border-radius:20px;display:grid;place-items:center;font-style:normal;font-size:34px;font-weight:700;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.3)}
+.spriv{display:flex;align-items:center;gap:18px}.spriv b{font-size:44px;font-weight:300}.spriv span{color:var(--text2);font-size:16px}
+
+/* ---------------------------------- Mail --------------------------------- */
+.erow{width:100%;border:0;background:transparent;text-align:left;color:var(--text)}
+.erow.sel{background:#0a84ff}.erow.sel .rt b,.erow.sel .rt span,.erow.sel em{color:#fff}
+.erow em{font-style:normal;font-size:13px;color:var(--text2);align-self:flex-start}
+.ud{width:10px;height:10px;border-radius:50%;flex:none;background:transparent}.ud.on{background:#0a84ff}.erow.sel .ud.on{background:#fff}
+.epane{padding:26px 56px}.epane h2{font-size:30px;font-weight:700;margin-bottom:18px}
+.efrom{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:.5px solid var(--sep);margin-bottom:18px}
+.efrom b{display:block;font-size:16px}.efrom span{font-size:13px;color:var(--text2)}.epane p{font-size:18px;line-height:1.6;max-width:640px}
+
+/* --------------------------------- Mappe --------------------------------- */
+.app.maps{padding:0}.mapwrap{position:absolute;inset:0;overflow:hidden;background:#a9d4f5}
+.mapwrap svg{width:100%;height:100%;display:block}#mapG{transition:transform .35s cubic-bezier(.2,.9,.25,1)}
+.pin{cursor:pointer;transition:opacity .2s}.pin circle:first-child{transition:fill .2s}.pin.on circle:first-child{fill:#0a84ff}
+.mapcard{position:absolute;left:24px;top:56px;width:320px;padding:16px 18px;border-radius:22px;background:rgba(255,255,255,.82);color:#111;backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.mapcard b{display:block;font-size:20px}.mapcard span{font-size:14px;color:#555}
+.mapzoom{position:absolute;right:24px;top:56px;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.mapzoom button{width:48px;height:48px;border:0;background:rgba(255,255,255,.9);color:#111;font-size:26px}.mapzoom button+button{border-top:.5px solid rgba(0,0,0,.15)}
+
+/* ------------------------------- Fotocamera ------------------------------ */
+.app.camera{display:flex;flex-direction:column;padding:0;background:#000}
+.vf{flex:1;position:relative;overflow:hidden;margin:44px 0 0;background:linear-gradient(120deg,#16324f,#4d2f6e,#16524a,#16324f);background-size:300% 300%;animation:vfdrift 14s ease-in-out infinite}
+@keyframes vfdrift{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.grid3{position:absolute;inset:0;background:linear-gradient(90deg,transparent 33.2%,rgba(255,255,255,.22) 33.3%,transparent 33.5%,transparent 66.5%,rgba(255,255,255,.22) 66.6%,transparent 66.8%),linear-gradient(transparent 33.2%,rgba(255,255,255,.22) 33.3%,transparent 33.5%,transparent 66.5%,rgba(255,255,255,.22) 66.6%,transparent 66.8%)}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.flash.go{animation:flash .35s}
+@keyframes flash{0%{opacity:.9}100%{opacity:0}}
+.cbar{height:150px;display:flex;align-items:center;justify-content:center;gap:60px;position:relative;background:#000}
+.shutter{width:84px;height:84px;border-radius:50%;border:5px solid #fff;background:#fff;box-shadow:inset 0 0 0 5px #000;transition:transform .1s}.shutter:active{transform:scale(.9)}
+.thumb{position:absolute;left:44px;width:64px;height:64px;border-radius:12px;overflow:hidden;background:#222;border:1px solid rgba(255,255,255,.25)}.thumb svg{width:100%;height:100%;display:block}
+#cCount{position:absolute;right:44px;font-size:15px;color:#8e8e93}
+
+/* -------------------------------- App Store ------------------------------ */
+.hero{height:280px;border-radius:28px;padding:26px;margin-bottom:22px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;
+  background:radial-gradient(120% 100% at 15% 0,#5cb6ff,transparent 60%),radial-gradient(90% 90% at 100% 100%,#bf5af2,transparent 60%),#0a3d91;box-shadow:0 14px 30px rgba(10,98,222,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+.hero span{font-size:13px;font-weight:600;opacity:.85;margin-bottom:6px}.hero b{font-size:38px;font-weight:700;line-height:1.1}
+.get{border:0;border-radius:16px;padding:7px 20px;background:var(--bg3);color:#0a84ff;font-size:15px;font-weight:700}

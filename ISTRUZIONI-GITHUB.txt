@@ -1,0 +1,18 @@
+APP NATIVA PER IPAD SENZA MAC (compilata gratis su GitHub)
+
+1. Crea un account su github.com e poi un repository nuovo (New repository), chiamalo ipad-sim.
+   Va bene anche pubblico: non c'e' nulla di segreto e i minuti di build sono gratis.
+2. Nel repository: "Add file" -> "Upload files". Trascina DENTRO tutto il contenuto di questa cartella
+   (www, Sources, Assets.xcassets, project.yml). Poi "Commit changes".
+   Se la cartella nascosta .github non viene caricata, fai cosi':
+   "Add file" -> "Create new file", come nome scrivi:  .github/workflows/build.yml
+   e incolla dentro il testo del file COPIA-IN-.github-workflows-build.yml. Commit.
+3. Vai nella scheda "Actions" -> "Crea IPA" -> "Run workflow". Aspetta circa 5-10 minuti (spunta verde).
+4. Apri l'esecuzione conclusa -> in fondo "Artifacts" -> scarica iPadSim-ipa (zip) ed estrai iPadSim.ipa.
+5. Sul PC installa Sideloadly (sideloadly.io) e iTunes/Apple Devices da Microsoft Store (scaricale dai siti ufficiali).
+   Collega l'iPad col cavo, "Autorizza" sull'iPad, trascina iPadSim.ipa in Sideloadly, inserisci il tuo Apple ID, Start.
+6. Sull'iPad: Impostazioni -> Privacy e sicurezza -> Modalita' sviluppatore -> attiva (riavvia).
+   Poi Impostazioni -> Generali -> VPN e gestione dispositivi -> fidati del tuo Apple ID.
+7. Apri "iPad Sim" dalla Home.
+Con un Apple ID gratuito l'app dura 7 giorni, poi va reinstallata (o rinnovata con AltStore). Massimo 3 app.
+Limite: l'app e' autonoma (senza server.py): Scambio, musica salvata e proxy meteo non funzionano, il resto si'.

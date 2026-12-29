@@ -1,0 +1,33 @@
+name: iPadSim
+options:
+  bundleIdPrefix: com.mio
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  iPadSim:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+      - Assets.xcassets
+    resources:
+      - path: www
+        type: folder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mio.ipadsim
+        TARGETED_DEVICE_FAMILY: "2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_VERSION: "5.0"
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: iPad Sim
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UIStatusBarHidden: true
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight

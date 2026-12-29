@@ -1,0 +1,6 @@
+/* Modalità iPad vero: niente cornice, lo schermo (1180x820) riempie la pagina */
+html.real body{background:#000}
+html.real #stage::before{display:none}
+html.real #device{padding:0;width:1180px;height:820px;border-radius:0;background:#000;box-shadow:none}
+html.real #device::before,html.real #camera,html.real #powerBtn,html.real #volBtns{display:none}
+html.real #screen,html.real #screen::after{border-radius:0}
