@@ -8,11 +8,11 @@ targets:
     type: application
     platform: iOS
     sources:
-      - Sources
-      - Assets.xcassets
-    resources:
+      - path: Sources
+      - path: Assets.xcassets
       - path: www
         type: folder
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.mio.ipadsim
@@ -27,7 +27,4 @@ targets:
         CFBundleDisplayName: iPad Sim
         UILaunchScreen: {}
         UIRequiresFullScreen: true
-        UIStatusBarHidden: true
-        UISupportedInterfaceOrientations~ipad:
-          - UIInterfaceOrientationLandscapeLeft
-          - UIInterfaceOrientationLandscapeRight
+        UIStatusBarHidden:
